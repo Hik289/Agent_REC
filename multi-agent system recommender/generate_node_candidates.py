@@ -17,7 +17,7 @@ from collections import defaultdict
 
 
 class CallTreeGenerator:
-    """Generate perturbed calling trees using hybrid perturbation methods and extract ground truth trees"""
+    """Extract reference call trees and generate node or topology perturbations."""
     
     def __init__(self, tool_pool_path: str, calling_graph_path: str, n_random: int = 20):
         """
@@ -139,17 +139,11 @@ class CallTreeGenerator:
             )[0]
         
         if perturbation_type == 'replace' and len(perturbed_tree['nodes']) > 0:
-            # Replace a random node's tool
+            # Replace the tool while preserving node identity and edge references.
             node_idx = random.randint(0, len(perturbed_tree['nodes']) - 1)
             selected_node = perturbed_tree['nodes'][node_idx]
-            
-            # Get current tool from task
-            current_task = selected_node.get('task', '')
-            
-            # Select a different random tool
             new_tool = random.choice(self.tools)
             selected_node['task'] = f'Call {new_tool}'
-            selected_node['node_id'] = f"perturbed_{selected_node['node_id']}"
             
         elif perturbation_type == 'delete' and len(perturbed_tree['nodes']) > 1:
             # Delete a random non-root node
@@ -214,22 +208,20 @@ class CallTreeGenerator:
             )[0]
         
         if perturbation_type == 'delete_edge' and len(perturbed_tree['edges']) > 0:
-            # Delete a random edge
-            if len(perturbed_tree['edges']) > 0:
-                edge_idx = random.randint(0, len(perturbed_tree['edges']) - 1)
-                removed_edge = perturbed_tree['edges'].pop(edge_idx)
+            edge_idx = random.randint(0, len(perturbed_tree['edges']) - 1)
+            perturbed_tree['edges'].pop(edge_idx)
         
         elif perturbation_type == 'add_edge' and len(perturbed_tree['nodes']) >= 2:
             # Add a new edge between two nodes that aren't directly connected
             node_ids = [node['node_id'] for node in perturbed_tree['nodes']]
             existing_edges_set = set((e[0], e[1]) for e in perturbed_tree['edges'])
             
-            # Find potential new edges
+            # Negative candidates may contain cycles; exclude only self-loops
+            # and duplicate directed edges here.
             potential_edges = []
             for i, parent_id in enumerate(node_ids):
                 for j, child_id in enumerate(node_ids):
                     if i != j and (parent_id, child_id) not in existing_edges_set:
-                        # Avoid creating cycles (simple check)
                         potential_edges.append([parent_id, child_id])
             
             if potential_edges:
@@ -521,4 +513,3 @@ Examples:
 if __name__ == '__main__':
     random.seed(42)  # For reproducibility
     main()
-
