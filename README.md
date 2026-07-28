@@ -16,11 +16,15 @@
 
 ---
 
-## Repository Summary
+## At A Glance
 
-- **Scope.** Can historical calling trees reveal which multi-agent subgraphs should be reused for a new task?
-- **Method.** The framework learns tool and agent recommendations from normalized execution graphs under budget and connectivity constraints.
-- **Contents.** Calling-tree preprocessing, agent-level and system-level recommenders, ranking models, metrics, and visualization utilities.
+| Artifact review question | Entry point |
+| --- | --- |
+| Research question | Can historical calling trees reveal which multi-agent subgraphs should be reused for a new task? |
+| Core method | The framework learns tool and agent recommendations from normalized execution graphs under budget and connectivity constraints. |
+| Included artifacts | Calling-tree preprocessing, agent-level and system-level recommenders, ranking models, metrics, and visualization utilities. |
+| Fast validation | Run `tool_selection.py` on a prepared calling-tree dataset. |
+| Paper-scale reproduction | Agent-level and system-level pipelines in the two recommender folders. |
 
 ## Overview
 
