@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it using the metadata below.
+title: Learning to Recommend Multi-Agent Subgraphs from Calling Trees
+type: software
+authors:
+- given-names: Xinyuan
+  family-names: Song
+- given-names: Liang
+  family-names: Zhao
+repository-code: https://github.com/Hik289/Agent_REC
