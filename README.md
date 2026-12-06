@@ -1,3 +1,5 @@
+<div align="center">
+
 <h1 align="center">Learning to Recommend Multi-Agent Subgraphs from Calling Trees</h1>
 
 <p align="center">
@@ -14,19 +16,27 @@
   <strong>Official implementation for "Learning to Recommend Multi-Agent Subgraphs from Calling Trees."</strong>
 </p>
 
----
+<p align="center">
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-framework"><b>Framework</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-reproducing-results"><b>Reproducing Results</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
 
-## At A Glance
+</div>
+
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can historical calling trees reveal which multi-agent subgraphs should be reused for a new task? |
-| Core method | The framework learns tool and agent recommendations from normalized execution graphs under budget and connectivity constraints. |
-| Included artifacts | Calling-tree preprocessing, agent-level and system-level recommenders, ranking models, metrics, and visualization utilities. |
-| Fast validation | Run `tool_selection.py` on a prepared calling-tree dataset. |
-| Paper-scale reproduction | Agent-level and system-level pipelines in the two recommender folders. |
+| :-- | :-- |
+| **Research question** | Can historical calling trees reveal which multi-agent subgraphs should be reused for a new task? |
+| **Core method** | The framework learns tool and agent recommendations from normalized execution graphs under budget and connectivity constraints. |
+| **Included artifacts** | Calling-tree preprocessing, agent-level and system-level recommenders, ranking models, metrics, and visualization utilities. |
+| **Fast validation** | Run `tool_selection.py` on a prepared calling-tree dataset. |
+| **Paper-scale reproduction** | Agent-level and system-level pipelines in the two recommender folders. |
 
-## Overview
+## 📖 Overview
 
 Multi-agent systems increasingly solve tasks by selecting agents and tools from
 large marketplaces. As these marketplaces grow, recommendation becomes more than
@@ -40,7 +50,7 @@ traces, including parent-child calls, branching dependencies, and local
 cooperation patterns. The framework supports two complementary settings:
 
 | Setting | Goal |
-|---------|------|
+| :-- | :-- |
 | **Agent-level recommendation** | Select the next tool or agent for a local subtask. |
 | **System-level recommendation** | Select a small connected agent team or subgraph for coordinated execution. |
 
@@ -51,7 +61,7 @@ Both settings use a two-stage pipeline:
 2. **Utility optimization** ranks candidates with a learned scorer over
    relevance, reliability, interaction, and structural features.
 
-## Key Contributions
+## ✨ Key Contributions
 
 - Formulates multi-agent recommendation as a constrained decision problem over
   feasible agents or connected agent-system subgraphs.
@@ -64,7 +74,7 @@ Both settings use a two-stage pipeline:
 - Optimizes selections with interpretable feature families for semantic
   relevance, historical reliability, cooperation, and structure.
 
-## Framework
+## 🧩 Framework
 
 <p align="center">
   <img src="assets/pipeline.png" alt="Two-stage constrained recommendation pipeline" width="80%">
@@ -75,7 +85,7 @@ agent pool. It retrieves feasible candidates for either SARL or ASRL, then
 reranks them with a shared parameterized scoring function before producing a
 recommended agent or final calling-graph execution plan.
 
-## Unified Data Representation
+## 🔗 Unified Data Representation
 
 <p align="center">
   <img src="assets/t.png" alt="Unified multi-agent dataset representation" width="80%">
@@ -86,12 +96,10 @@ agent/tool repository. Nodes represent concrete invocations, edges encode
 execution order or dependencies, and agent metadata provides reliability,
 latency, resource, category, and interface signals used by the recommender.
 
----
-
-## Repository Structure
+## 📁 Repository Structure
 
 | Component | Location | Purpose |
-|-----------|----------|---------|
+| :-- | :-- | :-- |
 | Paper figures | `assets/` | Pipeline and unified data representation figures used in this README. |
 | Agent-level recommender | `single agent recommender/` | Tool selection with embedding retrieval and learning-to-rank. |
 | System-level recommender | `multi-agent system recommender/` | Calling-tree/subgraph candidate generation, retrieval, and ranking. |
@@ -102,9 +110,7 @@ latency, resource, category, and interface signals used by the recommender.
 The code is organized around lightweight scripts rather than a package entry
 point, matching the two experimental pipelines used by the paper.
 
----
-
-## Data
+## 💾 Data
 
 The benchmark uses normalized tool and agent calling graphs from:
 
@@ -144,9 +150,7 @@ Expected calling-tree format:
 }
 ```
 
----
-
-## Quick Start
+## 🚀 Quick Start
 
 ### Installation
 
@@ -162,9 +166,7 @@ pip install -r requirements.txt
 Main dependencies include PyTorch, Transformers, Sentence-Transformers,
 scikit-learn, NumPy, SciPy, and Matplotlib.
 
----
-
-## Reproducing Results
+## 🧪 Reproducing Results
 
 The release exposes the two experimental pipelines from the paper as lightweight
 scripts. Use the agent-level commands for next-tool recommendation and the
@@ -198,8 +200,6 @@ Visualize results:
 ```bash
 python visualize_results.py --output_dir ../output
 ```
-
----
 
 ### System-Level Recommendation
 
@@ -238,14 +238,12 @@ Visualize results:
 python visualize_results.py --output_dir ../output
 ```
 
----
-
-## Features And Metrics
+## 📏 Features And Metrics
 
 The learned scoring model uses four feature families:
 
 | Feature | Meaning |
-|---------|---------|
+| :-: | :-- |
 | `phi_rel` | Query-candidate semantic relevance. |
 | `phi_hist` | Historical reliability from calling traces. |
 | `phi_coop` | Compatibility and cooperation with the local execution context. |
@@ -254,26 +252,22 @@ The learned scoring model uses four feature families:
 Evaluation reports:
 
 | Metric | Meaning |
-|--------|---------|
+| :-- | :-- |
 | **Top-1 Accuracy** | Fraction of queries where the correct tool or subgraph is ranked first. |
 | **Top-3 Accuracy** | Fraction of queries where the correct option appears in the top three. |
 | **MRR** | Mean reciprocal rank of the correct option. |
 
 See `LTR_METRICS.md` for implementation details.
 
----
-
-## Output Files
+## 📤 Output Files
 
 | Pipeline | Files |
-|----------|-------|
+| :-- | :-- |
 | Agent-level | `tool_selection_results.json`, `ltr_model_weights.json`, `ltr_test_results.json` |
 | System-level | `node_candidates.json`, `graph_selection_results.json`, `graph_ltr_model_weights.json`, `graph_ltr_test_results.json` |
 | Figures | PNG visualizations written by `visualize_results.py` |
 
----
-
-## Directory Tree
+## 🌳 Directory Tree
 
 ```text
 Agent_REC/
@@ -301,20 +295,18 @@ Agent_REC/
     `-- visualize_comparison.py
 ```
 
----
-
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 If you use this code, please cite the paper:
 
@@ -330,7 +322,7 @@ If you use this code, please cite the paper:
 }
 ```
 
-## License
+## 📜 License
 
 Released under the [MIT License](LICENSE). Third-party datasets, models, and
 libraries used by the experiments are governed by their own licenses and terms.
